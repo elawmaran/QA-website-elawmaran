@@ -276,6 +276,30 @@ details.lvl summary::-webkit-details-marker{display:none}
 @media (max-width:980px){.cards{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:480px){.cards{grid-template-columns:1fr}}
 
+/* GenAI live demos */
+.demos{display:grid;grid-template-columns:1.35fr 1fr;gap:18px;margin-top:40px;align-items:stretch}
+.demo{display:flex;flex-direction:column;background:linear-gradient(180deg,#121B2D,var(--floor-2));border:1px solid rgba(154,166,188,.16);border-radius:22px;padding:26px 26px 24px;position:relative;overflow:hidden;transition:transform .2s,border-color .2s}
+.demo:hover{transform:translateY(-4px);border-color:var(--gold)}
+.demo::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--neon),var(--gold))}
+.demo .top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.live{display:inline-flex;align-items:center;gap:8px;font:700 11px/1 var(--mono);letter-spacing:.18em;color:var(--go);border:1px solid rgba(51,209,122,.4);background:rgba(51,209,122,.08);padding:6px 10px;border-radius:999px}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--go);box-shadow:0 0 0 0 rgba(51,209,122,.6);animation:livepulse 1.6s infinite}
+@keyframes livepulse{0%{box-shadow:0 0 0 0 rgba(51,209,122,.6)}70%{box-shadow:0 0 0 9px rgba(51,209,122,0)}100%{box-shadow:0 0 0 0 rgba(51,209,122,0)}}
+.demo .url{font:600 12px var(--mono);color:var(--mute)}
+.demo h3{font-size:clamp(28px,3vw,36px);font-weight:900;text-transform:uppercase;line-height:1}
+.demo .what{color:#D8D1C0;margin:10px 0 14px}
+.demo ul{margin:0 0 16px;padding:0;list-style:none;display:grid;gap:9px}
+.demo li{position:relative;padding-left:22px;color:var(--ivory);font-size:15px}
+.demo li::before{content:"♦";position:absolute;left:0;top:0;color:var(--gold);font-size:12px;line-height:1.9}
+.demo .qb{border:1px dashed rgba(233,180,68,.35);background:rgba(233,180,68,.06);border-radius:14px;padding:12px 14px;font-size:14px;color:#E9E1CD;margin-bottom:16px}
+.demo .qb b{display:block;font:700 11px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.stack{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.stack span{font:600 11px var(--mono);letter-spacing:.06em;color:var(--mute);border:1px solid rgba(154,166,188,.22);border-radius:8px;padding:4px 8px}
+.demo .foot{margin-top:auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.demo .note{font-size:12px;color:var(--mute)}
+.btn .ld{width:8px;height:8px;border-radius:50%;background:var(--go);animation:livepulse 1.6s infinite}
+@media (max-width:900px){.demos{grid-template-columns:1fr}}
+
 /* mobile casino teams */
 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
 .three div{background:var(--floor-2);border:1px solid rgba(154,166,188,.14);border-radius:18px;padding:24px}
@@ -328,7 +352,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div class="wrap">
     <a class="brand" href="#top"><img src="data:image/jpeg;base64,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" alt="Elamaran Sugumar, Quality Engineering &amp; AI Leader">Elamaran S.</a>
     <div class="links">
-      <a href="#ebs">EBS</a><a href="#operators">Operators</a><a href="#career">Career</a><a href="#release">Spot the bug</a><a href="#expertise">Expertise</a><a href="#work">Work</a>
+      <a href="#ai-demos">AI demos</a><a href="#ebs">EBS</a><a href="#operators">Operators</a><a href="#career">Career</a><a href="#release">Spot the bug</a><a href="#expertise">Expertise</a><a href="#work">Work</a>
     </div>
     <a class="btn" href="#contact">Let's talk</a>
   </div>
@@ -344,6 +368,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <p class="pitch">15+ years in software quality, from test strategy and automation to release readiness. I lead QA teams that ship web, mobile and platform products with confidence, and I bring AI-assisted testing and GenAI workflows into everyday quality work. Built at Bally, Scientific Games and Light &amp; Wonder, where I most recently led QA on the Elite Bonusing Suite.</p>
       <div class="cta">
         <a class="btn" href="#ebs">See the EBS work</a>
+        <a class="btn ghost" href="#ai-demos"><span class="ld"></span>Live AI demos</a>
         <a class="btn ghost" href="https://www.linkedin.com/in/elawmaran">LinkedIn profile</a>
       </div>
     </div>
@@ -356,6 +381,40 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     </div>
   </div>
 </header>
+<section id="ai-demos" aria-label="GenAI projects, live demos">
+  <div class="wrap">
+    <div class="eyebrow">GenAI projects · Live demos</div>
+    <h2>Built it, shipped it, <em>tested it</em></h2>
+    <p class="lede">Two AI products I designed, built and run myself on open-source models. Both are live, so you can try them now.</p>
+    <div class="demos">
+      <article class="demo">
+        <div class="top"><span class="live"><i></i>LIVE</span><span class="url">crm.elawmaran.tech</span></div>
+        <h3>AI-Native Travel CRM</h3>
+        <p class="what">A full-stack GenAI CRM for travel agencies, with a public read-only demo account.</p>
+        <ul>
+          <li>Explainable lead scoring (HOT / WARM / COOL) that shows the signals behind every score</li>
+          <li>AI proposal builder: day-by-day itineraries with cost breakdowns, plus one-click follow-up email drafts</li>
+          <li>AI agents for follow-ups, document checks and payment reminders, with a natural-language assistant</li>
+        </ul>
+        <div class="qb"><b>Quality built in</b>Human approval before any AI agent acts · explainable scores you can audit · AI rate limits · nightly demo data reset</div>
+        <div class="stack"><span>Qwen via Ollama</span><span>FastAPI</span><span>PostgreSQL</span><span>React</span><span>TypeScript</span><span>Docker</span><span>Caddy</span></div>
+        <div class="foot"><a class="btn" href="https://crm.elawmaran.tech" target="_blank" rel="noopener">Open live demo →</a><span class="note">Read-only demo login on the CRM page</span></div>
+      </article>
+      <article class="demo">
+        <div class="top"><span class="live"><i></i>LIVE</span><span class="url">ai.elawmaran.tech</span></div>
+        <h3>ELAW AI Assistant</h3>
+        <p class="what">A self-hosted, open-source LLM assistant running Qwen3 4B via Ollama on a CPU-only server.</p>
+        <ul>
+          <li>Runs entirely on open-source models, with no paid API calls</li>
+          <li>Shares its server with a live production app</li>
+        </ul>
+        <div class="qb"><b>Quality built in</b>Runs alongside a production app without disturbing it · no paid APIs · fully self-hosted</div>
+        <div class="stack"><span>Qwen3 4B</span><span>Ollama</span><span>CPU-only</span><span>Self-hosted</span></div>
+        <div class="foot"><a class="btn" href="https://ai.elawmaran.tech" target="_blank" rel="noopener">Open live demo →</a><span class="note">First reply may take a few seconds</span></div>
+      </article>
+    </div>
+  </div>
+</section>
 
 <section class="slotstrip" aria-label="QA slot machine">
   <div class="wrap">
